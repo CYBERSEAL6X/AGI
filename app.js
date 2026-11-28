@@ -266,8 +266,8 @@ function openReaderModal(idx = 0) {
           Complete mathematical verifications, regulatory audit matrices, and red-team runbooks.
         </p>
       </div>
-      <a href="https://drive.google.com/uc?export=download&id=1yc-cYgywfpzJYTEgoiM4p1EncVQMCX3J" target="_blank" rel="noopener noreferrer" data-ga-download class="btn-hero-primary" style="padding: 12px 24px; font-size: 0.88rem;">
-        DOWNLOAD COMPLETE PDF (GOOGLE DRIVE)
+      <a href="https://drive.google.com/file/d/1yc-cYgywfpzJYTEgoiM4p1EncVQMCX3J/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-ga-pdf-open class="btn-hero-primary" style="padding: 12px 24px; font-size: 0.88rem;">
+        OPEN COMPLETE PDF IN GOOGLE DRIVE
       </a>
     </div>
   `;
@@ -280,14 +280,14 @@ function closeReaderModal() {
   if (modal) modal.classList.remove('active');
 }
 
-function initDownloadAnalytics() {
+function initPdfOpenAnalytics() {
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
 
-    const link = event.target.closest('a[data-ga-download]');
+    const link = event.target.closest('a[data-ga-pdf-open]');
     if (!link) return;
 
-    window.gtag('event', 'file_download', {
+    window.gtag('event', 'pdf_open', {
       file_name: 'CyberSeal6X Master Treatise',
       file_extension: 'pdf',
       link_url: link.href,
@@ -298,7 +298,7 @@ function initDownloadAnalytics() {
   });
 }
 
-// 4. INSTITUTIONAL DOWNLOAD FORM HANDLER
+// 4. INSTITUTIONAL ACCESS FORM HANDLER
 const LEAD_CAPTURE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIv7OEPJHIGIlyUlFegc8ws85zMCjyEKIQICjDbu9PcRxLieCPn_1n79UlZUCOmdYM/exec';
 const LEAD_CAPTURE_ORIGIN_PATTERN = /^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+-)?script\.googleusercontent\.com)$/;
 
@@ -399,19 +399,19 @@ function initAcquisitionForm() {
 
       const description = document.createElement('p');
       description.style.cssText = 'font-size: 0.9rem; color: #94a3b8; margin-bottom: 20px; line-height: 1.6;';
-      description.textContent = 'Your details were submitted. Open the PDF directly in Google Drive.';
+      description.textContent = 'Your details were submitted. The PDF opens in Google Drive. If downloads are blocked in this app, use Share or Open in Safari to save a copy.';
 
       const actions = document.createElement('div');
       actions.style.cssText = 'display: flex; gap: 14px; flex-wrap: wrap;';
 
-      const downloadLink = document.createElement('a');
-      downloadLink.href = 'https://drive.google.com/uc?export=download&id=1yc-cYgywfpzJYTEgoiM4p1EncVQMCX3J';
-      downloadLink.target = '_blank';
-      downloadLink.rel = 'noopener noreferrer';
-      downloadLink.dataset.gaDownload = '';
-      downloadLink.className = 'btn-hero-primary';
-      downloadLink.style.cssText = 'padding: 12px 24px; font-size: 0.88rem;';
-      downloadLink.textContent = 'DOWNLOAD COMPLETE PDF (GOOGLE DRIVE)';
+      const pdfLink = document.createElement('a');
+      pdfLink.href = 'https://drive.google.com/file/d/1yc-cYgywfpzJYTEgoiM4p1EncVQMCX3J/view?usp=sharing';
+      pdfLink.target = '_blank';
+      pdfLink.rel = 'noopener noreferrer';
+      pdfLink.dataset.gaPdfOpen = '';
+      pdfLink.className = 'btn-hero-primary';
+      pdfLink.style.cssText = 'padding: 12px 24px; font-size: 0.88rem;';
+      pdfLink.textContent = 'OPEN COMPLETE PDF IN GOOGLE DRIVE';
 
       const readerButton = document.createElement('button');
       readerButton.type = 'button';
@@ -420,7 +420,7 @@ function initAcquisitionForm() {
       readerButton.textContent = 'READ IN BROWSER';
       readerButton.addEventListener('click', () => openReaderModal(0));
 
-      actions.append(downloadLink, readerButton);
+      actions.append(pdfLink, readerButton);
       card.append(status, heading, description, actions);
       resultBox.replaceChildren(card);
       form.reset();
@@ -477,7 +477,7 @@ function initBriefingForm() {
 document.addEventListener('DOMContentLoaded', () => {
   initRiskMatrix();
   renderCurriculum();
-  initDownloadAnalytics();
+  initPdfOpenAnalytics();
   initAcquisitionForm();
   initBriefingForm();
   const readerCloseButton = document.getElementById('readerModalClose');
