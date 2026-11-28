@@ -580,6 +580,12 @@ body {
   max-width: 720px;
 }
 
+.briefing-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
 /* EXECUTIVE INTEL TWO-COLUMN DOSSIER */
 .intel-two-col {
   display: grid;
@@ -972,6 +978,18 @@ body {
 
 .btn-form-submit:hover {
   background: #f1f5f9;
+}
+
+.btn-form-submit.btn-pdf-access {
+  background: #4dff3a;
+  border-color: #4dff3a;
+  color: #061105;
+  box-shadow: 0 0 22px rgba(77, 255, 58, 0.22);
+}
+
+.btn-form-submit.btn-pdf-access:hover {
+  background: #69ff5a;
+  border-color: #69ff5a;
 }
 
 /* MODAL FOR CHAPTER READING */
@@ -1533,6 +1551,7 @@ body {
   .monograph-label {
     line-height: 1.5;
   }
+  .briefing-contact-grid { grid-template-columns: 1fr; gap: 0; }
   .hero-meta-strip strong {
     width: 100%;
   }
